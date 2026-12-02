@@ -1,0 +1,39 @@
+[project]
+name = "eli-auto-footprint"
+dynamic = ["version"]
+description = "Build editor-layer-index coverage geometries from ArcGIS ImageServer footprints"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyproj>=3.4",
+    "shapely>=2.0",
+]
+
+[project.scripts]
+eli-footprint = "eli_auto_footprint.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "eli_auto_footprint.__version__" }
+
+[tool.ruff]
+src = ["src"]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
